@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project X - 登录系统</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="floating-shape shape-circle" style="top: 15%; left: 10%;"></div>
+        <div class="floating-shape shape-ring" style="top: 40%; left: 85%;"></div>
+        <div class="floating-shape shape-polygon" style="top: 70%; left: 20%;"></div>
+    </div>
+
+    
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <h1>PROJECT X</h1>
+                <p>系统访问认证</p>
+                <p>tips: 默认密码使用uuid4生成，不可能被爆破</p>
+            </div>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">用户ID</label>
+                    <input type="text" id="username" placeholder="输入您的用户ID">
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" placeholder="输入您的密码">
+                </div>
+                <div class="login-actions">
+                    <a href="/" class="btn">返回首页</a>
+                    <button type="button" class="btn btn-primary" id="login-btn">验证登录</button>
+                </div>
+                
+                <div class="login-footer">
+                    <p>版本 5.1.4</p>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        document.getElementById('login-btn').addEventListener('click', function() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            fetch('login.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+            })
+            .then(response => {
+                if (response.redirected) {
+                    window.location.href = response.url;
+                } else {
+                    return response.text();
+                }
+            })
+            .then(text => {
+                if (text) {
+                    alert(text);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    </script>
+</body>
+</html>
